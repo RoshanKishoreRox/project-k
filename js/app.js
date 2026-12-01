@@ -44,6 +44,14 @@ function onClick(ev) {
 }
 function onInput(ev) {
   const el = ev.target;
+  if (el.id === 'welcome-toggle') {
+    if (ev.type !== 'change') return;
+    state.profile.welcomeQuote = el.checked === true;
+    state.profile = sanitizeProfile(state.profile);
+    saveState();
+    toast(state.profile.welcomeQuote ? 'Welcome quote on' : 'Welcome quote off');
+    return;
+  }
   if (ui.tab === 'workout') { workoutInput(ev); return; }
   if (ui.tab === 'sleep') {
     if (el.id === 'sl-bed' || el.id === 'sl-wake') updateSleepPreview();
@@ -64,5 +72,6 @@ function init() {
   window.addEventListener('storage', e => { if (e.key === STORE_KEY) { state = loadState(); render(); } });
   showTab(location.hash.slice(1) || 'dashboard');
   tickClock(); setInterval(tickClock, 1000);
+  showWelcomeOnce();
 }
 init();

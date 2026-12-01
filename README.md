@@ -5,6 +5,7 @@ A private, on-device 60-day body recomposition tracker: workouts logged down to 
 ## Privacy
 - The app ships with an **empty profile**. On first launch you either fill in your profile or import a backup file.
 - Everything you enter is stored only in your browser's `localStorage` on that device (key `projectk.v1`). Nothing is uploaded anywhere. The site makes no network requests beyond loading its own files.
+- Which welcome line comes next is a separate number on the device (`projectk.welcomeNext`). It is not personal data and is not part of the backup. The on/off switch lives with the rest of your settings inside the backup.
 - Clearing browser/site data, using private browsing, or switching device/browser means an empty tracker. **Export a backup regularly** (Data → Export backup) and keep it somewhere private.
 - **Never commit backup files or personal data to this repository.** `.gitignore` blocks `*backup*.json`, `*.csv` and `*.zip` as a safety net.
 - Search engines are asked not to index the site (`<meta name="robots" content="noindex, nofollow">`). The URL is still public, so anyone who has it can open the (empty) app, but they can't see your data because it lives only on your device.
@@ -26,7 +27,8 @@ This is a tracking tool, not medical advice. Get your doctor's clearance before 
 - **Train**: a built-in 4-day upper/lower split plus 2 conditioning days. Starting weights are blank: set your own in Templates, or they fill in from your first session. Steppers handle weight, assist kg and reps (±2.5 kg / ±1). Sets prefill from last session. Done ✓ logs a set and starts a rest timer. There's a sticky session timer, previous-session numbers, PR badges and progression hints, plus history, per-exercise progress charts and editable templates.
 - **Sleep**: bedtime and wake time (handles crossing midnight), hours, hit/miss against the target, 7/30-night chart, averages, sleep debt and consistency.
 - **Daily**: weight, waist, calories, protein and steps via steppers, with charts and a weekly summary.
-- **Data**: export/import a JSON backup, CSV exports, erase all.
+- **Welcome quote**: one line when you open the app (not when you switch tabs). Fifteen lines, in order, then they repeat. Tap anywhere or Continue to dismiss; otherwise it fades after about 8 seconds. Turn it off under Data. The switch is included in the JSON backup.
+- **Data**: export/import a JSON backup, CSV exports, the welcome-quote switch, erase all.
 - Installable to the home screen (manifest, PNG + SVG icons, Apple web-app meta).
 
 ## Run locally
@@ -62,6 +64,7 @@ js/store.js           data model, neutral defaults, validation/sanitising, local
 js/calc.js            dates, body composition, habits/streaks, lifting analytics
 js/charts.js          dependency-free SVG charts
 js/views-*.js         UI views
+js/welcome.js         welcome quote, once per open
 js/app.js             event wiring + init
 .nojekyll             serve files as-is on GitHub Pages
 ```

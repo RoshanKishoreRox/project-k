@@ -63,7 +63,8 @@ function defaultProfile() {
     proteinTarget: null, calTarget: null, calTolerance: 150,
     sleepTarget: 8, stepsMin: 8000, stepsMax: 10000,
     maintenance: null,
-    restLong: 150, restShort: 90 // seconds: first two lifts / everything else
+    restLong: 150, restShort: 90, // seconds: first two lifts / everything else
+    welcomeQuote: true // line shown once each time the app opens
   };
 }
 function localYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -108,6 +109,7 @@ const sTime = v => (typeof v === 'string' && TIME_RE.test(v) ? v : null);
 const sId = v => (typeof v === 'string' && ID_RE.test(v) ? v : uid());
 const sIso = v => (typeof v === 'string' && v.length <= 40 && !isNaN(Date.parse(v)) ? v : null);
 const sEnum = (v, list, d) => (list.includes(v) ? v : d);
+const sBool = (v, d) => (v === true || v === false ? v : d);
 const arr = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
 
 function sanitizeProfile(raw) {
@@ -121,7 +123,8 @@ function sanitizeProfile(raw) {
     startDate: sDate(p.startDate, d.startDate), days: sInt(p.days, 7, 366, 60),
     proteinTarget: N('proteinTarget', 1, 600), calTarget: N('calTarget', 500, 10000), calTolerance: N('calTolerance', 0, 2000),
     sleepTarget: N('sleepTarget', 1, 14), stepsMin: N('stepsMin', 0, 100000), stepsMax: N('stepsMax', 0, 100000),
-    maintenance: N('maintenance', 500, 10000), restLong: N('restLong', 10, 900), restShort: N('restShort', 10, 900)
+    maintenance: N('maintenance', 500, 10000), restLong: N('restLong', 10, 900), restShort: N('restShort', 10, 900),
+    welcomeQuote: sBool(p.welcomeQuote, d.welcomeQuote)
   };
 }
 function sanitizeExerciseDef(e) {

@@ -163,6 +163,10 @@ function renderData() {
     <span>Logged sets</span><span>${nSets}</span><span>Sleep nights</span><span>${state.sleep.length}</span>
     <span>Storage used</span><span>${(size / 1024).toFixed(1)} KB</span></div>
     </div>
+  <div class="card"><h3>Welcome quote</h3>
+    <label class="check"><input type="checkbox" id="welcome-toggle"${state.profile.welcomeQuote ? ' checked' : ''}> Show a quote when the app opens</label>
+    <small class="welcome-note">Once each time you open Project K, in order, then it repeats. This switch is included in the JSON backup.</small>
+  </div>
   ${noticeHTML()}
   <div class="card"><h3>Backup</h3><div class="btn-row">
     <button class="btn primary" data-action="export-json">⬇ Export backup (.json)</button>
